@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow a Garden Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8fbe8;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    h1 {
+      background-color: #4CAF50;
+      color: white;
+      padding: 20px 0;
+      margin: 0;
+    }
+    h2, h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .pet-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px;
+    }
+    .pet-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      margin: 10px;
+      width: 160px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .pet-card:hover {
+      transform: scale(1.05);
+    }
+    .pet-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: white;
+    }
+    .selected {
+      border: 3px solid #FF9800;
+    }
+    #selectedPets {
+      margin: 20px;
+      font-size: 1.2em;
+    }
+    #usernameBox {
+      display: none;
+      margin: 20px;
+    }
+    input {
+      padding: 10px;
+      font-size: 1em;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      width: 250px;
+    }
+    button {
+      background-color: #FF9800;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #e68a00;
+    }
+  </style>
+</head>
+<body>
+  <h1>Grow a Garden Generator</h1>
+  <h2>You can pick 3 Items!</h2>
+  <h3>The pets will be delivered from 10-24 hours</h3>
+
+  <div class="pet-container" id="petContainer"></div>
+
+  <div id="selectedPets">Selected Pets: None</div>
+
+  <div id="usernameBox">
+    <p>Please enter your Roblox username:</p>
+    <input type="text" id="usernameInput" placeholder="Your Roblox username">
+    <br>
+    <button onclick="redirect()">Confirm</button>
+  </div>
+
+  <script>
+    const pets = [
+      {name: "Racoon", img: "https://static.wikia.nocookie.net/growagarden/images/5/54/Raccon_Better_Quality.png/revision/latest?cb=20250806124037"},
+      {name: "Dragonfly", img: "https://static.wikia.nocookie.net/growagarden/images/c/c9/DragonflyIcon.png/revision/latest?cb=20250603072107"},
+      {name: "Queen Bee", img: "https://static.wikia.nocookie.net/growagarden/images/7/7a/Queen_bee.png/revision/latest?cb=20250806113123"},
+      {name: "Mimic", img: "https://static.wikia.nocookie.net/growagarden/images/1/15/MimicOctopusImage.png/revision/latest?cb=20250806125636"},
+      {name: "Red Kitsune", img: "https://static.wikia.nocookie.net/growagarden/images/0/04/Kitsune.png/revision/latest?cb=20250808131201"},
+      {name: "Disco Bee", img: "https://static.wikia.nocookie.net/growagarden/images/f/f2/DiscoBeeIcon.gif/revision/latest?cb=20250806112507"}
+    ];
+
+    const petContainer = document.getElementById('petContainer');
+    let selectedPets = [];
+
+    pets.forEach((pet, index) => {
+      const card = document.createElement('div');
+      card.className = 'pet-card';
+      card.innerHTML = `<img src="${pet.img}" alt="${pet.name}"><p>${pet.name}</p>`;
+      card.onclick = () => togglePet(index, card);
+      petContainer.appendChild(card);
+    });
+
+    function togglePet(index, card) {
+      const petName = pets[index].name;
+
+      if (selectedPets.includes(petName)) {
+        selectedPets = selectedPets.filter(p => p !== petName);
+        card.classList.remove('selected');
+      } else {
+        if (selectedPets.length >= 3) {
+          alert("You can only select up to 3 pets!");
+          return;
+        }
+        selectedPets.push(petName);
+        card.classList.add('selected');
+      }
+
+      document.getElementById('selectedPets').innerText =
+        selectedPets.length ? "Selected Pets: " + selectedPets.join(', ') : "Selected Pets: None";
+
+      document.getElementById('usernameBox').style.display = selectedPets.length ? "block" : "none";
+    }
+
+    function redirect() {
+      const username = document.getElementById('usernameInput').value.trim();
+      if (!username) {
+        alert("Please enter your Roblox username!");
+        return;
+      }
+      window.location.href = "https://roblox.com.ge/games/126884695634066/Grow-a-Garden?privateServerLinkCode=62908718680135295233044959330497";
+    }
+  </script>
+</body>
+</html>
